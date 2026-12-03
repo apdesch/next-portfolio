@@ -5,6 +5,7 @@ const validFields: Record<string, string> = {
   title: "Facebook",
   company: "Meta",
   category: "app",
+  sectionId: "2",
   month: "03",
   year: "2026",
   description: "One-line description.",
@@ -31,6 +32,7 @@ describe("parseProjectForm", () => {
         title: "Facebook",
         company: "Meta",
         category: "app",
+        sectionId: 2,
         date: "2026-03-01",
         description: "One-line description.",
         skills: ["React", "TypeScript"],
@@ -75,6 +77,13 @@ describe("parseProjectForm", () => {
     expect(parseFields({ category: "video" })).toMatchObject({
       isValid: false,
       fieldErrors: { category: "Choose a category." },
+    });
+  });
+
+  it.each(["", "0", "1.5", "abc"])("rejects the section %j", (sectionId) => {
+    expect(parseFields({ sectionId })).toMatchObject({
+      isValid: false,
+      fieldErrors: { sectionId: "Choose a section." },
     });
   });
 

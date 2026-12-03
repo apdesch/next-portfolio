@@ -8,7 +8,7 @@ Tailwind v4 `@theme` tokens once approved.
 
 | Path      | Page                                                                 |
 | --------- | -------------------------------------------------------------------- |
-| `/`       | Portfolio: videos, engineering work, photo galleries                 |
+| `/`       | Portfolio: sections of videos, projects and photo galleries          |
 | `/resume` | Engineering resume                                                   |
 | `/about`  | Portrait, bio, skills                                                |
 | `*`       | Not found: title plus "The page you are looking for does not exist." |
@@ -70,7 +70,8 @@ All colors come from one hue (20) and a single amber accent.
   - Skills are inline uppercase "chips" at `0.9em`: inverted colors (text color as background), 2px radius.
   - The project body sits on the next row, under the image and in its column (not across both).
 - **Videos:** responsive 16:9 YouTube embeds (`youtube-nocookie.com`), each with a caption below, right-aligned at `1.1em`.
-- **Photo galleries:** grouped by category, a justified row layout (target row height 150px), and a click-to-open lightbox with fullscreen, slideshow and zoom.
+- **Home page sections:** each section is an `article` with an uppercase `h1`, in the order set on the admin Homepage page. A section with no content is hidden.
+- **Photo galleries:** one per gallery section, a justified row layout (target row height 150px), and a click-to-open lightbox with fullscreen, slideshow and zoom.
 - **About** (redesigned November 2026):
   - Large screens: the portrait in a left column about a third wide, with the bio and highlights beside it.
   - Phones: stacked, with the photo capped at `20em`.
@@ -149,9 +150,10 @@ A planned feature: a full case study for each project, with more images and long
 
 All home page content lives in Neon Postgres. Each table is defined in its own module in `src/db/tables/` and read through a cached, tagged query in `src/db/`.
 
-- **`projects`:** title, optional company, category (app, logo, branding, design), description, skills, Markdown body, image fields, optional live URL and date. Newest first.
+- **`homepage_sections`:** the home page's sections, top to bottom by position. Each has a title and a kind: `videos` (exactly one, enforced by a partial unique index), `projects` or `gallery`. Renamed, reordered, added and deleted (only when empty) on the admin Homepage page.
+- **`projects`:** title, optional company, category (app, logo, branding, design), home page section, description, skills, Markdown body, image fields, optional live URL and date. Newest first within each section.
 - **`videos`:** a YouTube URL, a description (shown as the caption and used as the embed's accessible title) and a display position. The embed only accepts a valid 11-character YouTube video ID. A link that can't be read skips that video instead of breaking the page.
-- **`gallery_photos`:** URL, alt text, width and height (needed for the justified rows and to avoid layout jumps), category (each category is one gallery) and a display position. No titles or descriptions. No stored size variants, because Next's image optimizer generates sizes. Galleries appear in the order of their first photo's position.
+- **`gallery_photos`:** URL, alt text, width and height (needed for the justified rows and to avoid layout jumps), a gallery section and a display position. No titles or descriptions. No stored size variants, because Next's image optimizer generates sizes. Photos keep their position order within each gallery.
 
 ## Planned: uploads (stage 3)
 
@@ -176,10 +178,11 @@ Chosen from three runnable mockups in November 2026 (option A, "Cards").
   - The public typography in `globals.css` is scoped to `.public-site`, so it never reaches the admin.
 - **Frame:**
   - A light header bar with "apdesch Admin" on the left, and "View site" plus the profile menu on the right.
-  - A sidebar listing Projects, Videos, Gallery and Files. The current section has an amber-tinted, rounded highlight.
+  - A sidebar listing Homepage, Projects, Videos, Gallery and Files. The current section has an amber-tinted, rounded highlight.
   - On phones, the sidebar opens as a drawer from a menu button in the header.
 - **Profile menu:** a colored circle with the initial "A" (no avatar photos). It opens a menu with the name and "Sign out".
-- **Projects:** a grid of cards with thumbnails, category and date, and a "New project" button.
+- **Homepage:** the home page's sections as a numbered list: rename in place, move up and down, delete when empty, and a form below to add a projects or gallery section.
+- **Projects:** a grid of cards with thumbnails, category and date, grouped under their home page sections, and a "New project" button.
 - **Edit form:** a two-column form inside a card. Plain Tailwind fields, Delete on the left, Cancel and Save on the right.
 - **Sign in:** the header bar above a plain centered form, with no surrounding card.
 - **Behavior:**

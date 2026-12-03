@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { notFound } from "next/navigation";
 import getDb from "@/db/getDb";
+import isHomepageSectionOfKind from "@/db/isHomepageSectionOfKind";
 import galleryPhotos from "@/db/tables/galleryPhotos";
 import checkImageFile from "@/lib/checkImageFile";
 import deleteStoredFile from "@/lib/deleteStoredFile";
@@ -29,6 +30,9 @@ const updateGalleryPhoto = async (
   const imageError = checkImageFile(imageFile, false);
   if (!result.isValid || imageError) {
     return getFailedFormState(result, imageError);
+  }
+  if (!(await isHomepageSectionOfKind(result.values.sectionId, "gallery"))) {
+    return { fieldErrors: { sectionId: "Choose a gallery." }, isSaved: false };
   }
 
   const [existingPhoto] = await getDb()

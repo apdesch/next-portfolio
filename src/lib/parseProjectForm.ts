@@ -28,6 +28,11 @@ const projectFormSchema = z
     category: z.enum(projectCategory.enumValues, {
       error: "Choose a category.",
     }),
+    // A projects section's ID; the server checks it's a projects section before saving.
+    sectionId: z.coerce
+      .number({ error: "Choose a section." })
+      .int("Choose a section.")
+      .positive("Choose a section."),
     month: z
       .string({ error: "Choose a month." })
       .regex(/^(0[1-9]|1[0-2])$/, "Choose a month."),

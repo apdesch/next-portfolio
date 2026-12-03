@@ -9,9 +9,10 @@ import {
 import ConfirmDeleteButton from "@/components/admin/ConfirmDeleteButton";
 import FormField from "@/components/admin/FormField";
 import FormFooter from "@/components/admin/FormFooter";
-import GalleryCategoryField from "@/components/admin/GalleryCategoryField";
+import HomepageSectionField from "@/components/admin/HomepageSectionField";
 import ImagePickerField from "@/components/admin/ImagePickerField";
 import type { GalleryPhoto } from "@/db/tables/galleryPhotos";
+import type { HomepageSection } from "@/db/tables/homepageSections";
 import adminCardClassName from "@/lib/adminCardClassName";
 import adminInputClassName from "@/lib/adminInputClassName";
 import checkImageFile from "@/lib/checkImageFile";
@@ -20,7 +21,7 @@ import getUploadedFile from "@/lib/getUploadedFile";
 
 type GalleryPhotoFormProps = {
   photo: GalleryPhoto;
-  categories: string[];
+  galleries: Pick<HomepageSection, "id" | "title">[];
   savePhoto: (
     previousState: GalleryPhotoFormState,
     formData: FormData,
@@ -35,7 +36,7 @@ const initialFormState: GalleryPhotoFormState = {
 
 const GalleryPhotoForm: FC<GalleryPhotoFormProps> = ({
   photo,
-  categories,
+  galleries,
   savePhoto,
   deletePhoto,
 }) => {
@@ -82,10 +83,12 @@ const GalleryPhotoForm: FC<GalleryPhotoFormProps> = ({
             className={adminInputClassName}
           />
         </FormField>
-        <GalleryCategoryField
-          categories={categories}
-          defaultValue={photo.category}
-          errorMessage={state.fieldErrors.category}
+        <HomepageSectionField
+          sections={galleries}
+          label="Gallery"
+          placeholder="Choose a gallery"
+          defaultValue={photo.sectionId}
+          errorMessage={state.fieldErrors.sectionId}
         />
       </form>
       <FormFooter

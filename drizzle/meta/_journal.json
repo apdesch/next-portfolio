@@ -36,6 +36,20 @@
       "when": 1793776827175,
       "tag": "0004_mark_resume_file",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796320343272,
+      "tag": "0005_create_homepage_sections",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1796320356990,
+      "tag": "0006_drop_gallery_photo_category",
+      "breakpoints": true
     }
   ]
 }

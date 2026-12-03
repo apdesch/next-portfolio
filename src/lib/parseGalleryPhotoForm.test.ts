@@ -8,24 +8,24 @@ const createFormData = (fields: Record<string, string>): FormData =>
   }, new FormData());
 
 describe("parseGalleryPhotoForm", () => {
-  it("accepts alt text and a gallery, trimmed", () => {
+  it("accepts alt text, trimmed, and a gallery's ID", () => {
     expect(
       parseGalleryPhotoForm(
-        createFormData({ alt: " Golden Gate at dusk ", category: " Travel " }),
+        createFormData({ alt: " Golden Gate at dusk ", sectionId: "3" }),
       ),
     ).toEqual({
       isValid: true,
-      values: { alt: "Golden Gate at dusk", category: "Travel" },
+      values: { alt: "Golden Gate at dusk", sectionId: 3 },
     });
   });
 
   it("requires both fields", () => {
     const result = parseGalleryPhotoForm(
-      createFormData({ alt: " ", category: "" }),
+      createFormData({ alt: " ", sectionId: "" }),
     );
     expect(result.isValid ? null : result.fieldErrors).toEqual({
       alt: "Describe the photo for screen readers.",
-      category: "Choose a gallery or name a new one.",
+      sectionId: "Choose a gallery.",
     });
   });
 });

@@ -10,7 +10,7 @@ import isValidId from "@/lib/isValidId";
 import requireAdminSession from "@/lib/requireAdminSession";
 
 // Moves a photo within its own gallery: it swaps positions with its neighbor in the same
-// category, so the galleries' order on the home page doesn't change. Both updates run as
+// section, so the galleries' order on the home page doesn't change. Both updates run as
 // one batch, which Neon applies as a single transaction.
 const moveGalleryPhoto = async (
   photoId: number,
@@ -24,7 +24,7 @@ const moveGalleryPhoto = async (
     .select({
       id: galleryPhotos.id,
       position: galleryPhotos.position,
-      category: galleryPhotos.category,
+      sectionId: galleryPhotos.sectionId,
     })
     .from(galleryPhotos)
     .where(eq(galleryPhotos.id, photoId));
@@ -33,7 +33,7 @@ const moveGalleryPhoto = async (
   const galleryPhotosInOrder = await database
     .select({ id: galleryPhotos.id, position: galleryPhotos.position })
     .from(galleryPhotos)
-    .where(eq(galleryPhotos.category, photo.category))
+    .where(eq(galleryPhotos.sectionId, photo.sectionId))
     .orderBy(asc(galleryPhotos.position));
   const neighbor = findNeighbor(galleryPhotosInOrder, photoId, direction);
   if (!neighbor) return;
