@@ -13,6 +13,18 @@ const projectStyleRestrictions = [
     message: "Use a const arrow function: const name = () => {}.",
   },
   {
+    selector: "VariableDeclaration[kind='let']",
+    message: "Use const; derive new values instead of reassigning.",
+  },
+  {
+    selector: "ClassDeclaration, ClassExpression",
+    message: "Use functions, not classes.",
+  },
+  {
+    selector: "TSAsExpression > TSTypeReference[typeName.name='const']",
+    message: "Use a type annotation instead of as const.",
+  },
+  {
     selector: "ExportDefaultDeclaration:not([declaration.type='Identifier'])",
     message: "Declare it first, then end the module with export default name;",
   },
@@ -46,6 +58,9 @@ const eslintConfig = defineConfig([
         valueExportRestriction,
       ],
       "import/prefer-default-export": ["error", { target: "any" }],
+      "no-nested-ternary": "error",
+      "id-length": ["error", { min: 2, exceptions: ["_"] }],
+      "@typescript-eslint/explicit-module-boundary-types": "error",
     },
   },
   {
