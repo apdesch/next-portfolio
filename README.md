@@ -12,9 +12,8 @@ pnpm dev        # http://localhost:3000
 ## Checks
 
 ```bash
-pnpm format:check
-pnpm lint
-pnpm typecheck
-pnpm knip
-pnpm build
+pnpm check   # lint, typecheck, tests, Knip, Prettier
+pnpm build   # needs DATABASE_URL in .env.local
 ```
+
+Docs live in [`docs/`](docs): design, admin, SEO, hosting and the roadmap.
