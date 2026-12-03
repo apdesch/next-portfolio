@@ -3,6 +3,7 @@
 import { updateTag } from "next/cache";
 import { redirect } from "next/navigation";
 import getDb from "@/db/getDb";
+import isHomepageSectionOfKind from "@/db/isHomepageSectionOfKind";
 import projects from "@/db/tables/projects";
 import checkImageFile from "@/lib/checkImageFile";
 import getFailedFormState from "@/lib/getFailedFormState";
@@ -24,6 +25,9 @@ const createProject = async (
   const imageError = checkImageFile(imageFile, true);
   if (!result.isValid || imageError || !imageFile) {
     return getFailedFormState(result, imageError);
+  }
+  if (!(await isHomepageSectionOfKind(result.values.sectionId, "projects"))) {
+    return { fieldErrors: { sectionId: "Choose a section." }, isSaved: false };
   }
 
   const storedImage = await storeImage(imageFile, "projects");

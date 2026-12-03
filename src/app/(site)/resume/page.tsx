@@ -1,9 +1,14 @@
 import type { Metadata } from "next";
-import type { FC } from "react";
+import type { FC, ReactNode } from "react";
 import ContentCard from "@/components/ContentCard";
 import PageContent from "@/components/PageContent";
 import ResumePdfLink from "@/components/ResumePdfLink";
-import resume, { type ResumeEntry, type YearMonth } from "@/content/resume";
+import resume, {
+  type ResumeEducation,
+  type ResumeEntry,
+  type ResumeProject,
+  type YearMonth,
+} from "@/content/resume";
 import getPageMetadata from "@/lib/getPageMetadata";
 
 const monthYearFormat = new Intl.DateTimeFormat("en-US", {
@@ -12,66 +17,160 @@ const monthYearFormat = new Intl.DateTimeFormat("en-US", {
   timeZone: "UTC",
 });
 
+const monthFormat = new Intl.DateTimeFormat("en-US", {
+  month: "short",
+  timeZone: "UTC",
+});
+
+const getYearMonthTimestamp = (yearMonth: YearMonth): number =>
+  Date.UTC(yearMonth.year, yearMonth.month - 1);
+
 const formatYearMonth = (yearMonth: YearMonth): string =>
-  monthYearFormat.format(Date.UTC(yearMonth.year, yearMonth.month - 1));
+  monthYearFormat.format(getYearMonthTimestamp(yearMonth));
+
+const formatMonth = (yearMonth: YearMonth): string =>
+  monthFormat.format(getYearMonthTimestamp(yearMonth));
 
 const formatMachineYearMonth = (yearMonth: YearMonth): string =>
   `${yearMonth.year}-${String(yearMonth.month).padStart(2, "0")}`;
 
-type ResumeEntryProps = { entry: ResumeEntry };
+const formatUrlWithoutProtocol = (url: string): string =>
+  url.replace(/^https?:\/\//, "");
 
-const ResumeDates: FC<ResumeEntryProps> = ({ entry }) => (
-  <span className="whitespace-nowrap tabular-nums">
-    <time dateTime={formatMachineYearMonth(entry.startDate)}>
-      {formatYearMonth(entry.startDate)}
-    </time>
-    {" – "}
-    {entry.endDate === null ? (
-      "Present"
-    ) : (
-      <time dateTime={formatMachineYearMonth(entry.endDate)}>
-        {formatYearMonth(entry.endDate)}
+type ResumeDateRangeProps = {
+  startDate: YearMonth;
+  endDate: YearMonth | null;
+};
+
+// A range within one year names the year once ("Apr – Oct 2017"), as the PDF does.
+const ResumeDateRange: FC<ResumeDateRangeProps> = ({ startDate, endDate }) => {
+  const isSameYear = endDate !== null && endDate.year === startDate.year;
+
+  return (
+    <span className="whitespace-nowrap tabular-nums">
+      <time dateTime={formatMachineYearMonth(startDate)}>
+        {isSameYear ? formatMonth(startDate) : formatYearMonth(startDate)}
       </time>
-    )}
-  </span>
+      {" – "}
+      {endDate === null ? (
+        "Present"
+      ) : (
+        <time dateTime={formatMachineYearMonth(endDate)}>
+          {formatYearMonth(endDate)}
+        </time>
+      )}
+    </span>
+  );
+};
+
+type ResumeDetailRowProps = {
+  details: ReactNode;
+  dates: ReactNode;
+};
+
+const ResumeDetailRow: FC<ResumeDetailRowProps> = ({ details, dates }) => (
+  <div className="flex flex-wrap justify-between gap-x-[1em]">
+    <span>{details}</span>
+    {dates}
+  </div>
 );
 
-const ResumeEntryItem: FC<ResumeEntryProps> = ({ entry }) => (
+type ResumeTechnologiesProps = { technologies: readonly string[] };
+
+const ResumeTechnologies: FC<ResumeTechnologiesProps> = ({ technologies }) => {
+  if (technologies.length === 0) return null;
+
+  return <p className="my-0">{technologies.join(" · ")}</p>;
+};
+
+type ResumeHighlightsProps = { highlights: readonly string[] };
+
+const ResumeHighlights: FC<ResumeHighlightsProps> = ({ highlights }) => (
+  <ul>
+    {highlights.map((highlight) => (
+      <li key={highlight}>{highlight}</li>
+    ))}
+  </ul>
+);
+
+type ResumeItemProps = {
+  heading: string;
+  children: ReactNode;
+};
+
+const ResumeItem: FC<ResumeItemProps> = ({ heading, children }) => (
   <section className="mb-(--section-gap) last:mb-0">
-    <h3 className="text-[1.5em]">
-      {entry.organization}
-      {entry.isAcquired && (
-        <span className="ml-[0.5em] inline-block rounded-[0.4em] bg-primary-light px-2.5 align-middle text-[11px] leading-loose text-primary-dark uppercase">
-          Acquired
-        </span>
-      )}
-    </h3>
-    <div className="flex flex-wrap justify-between gap-x-[1em]">
-      <span>{entry.role}</span>
-      <ResumeDates entry={entry} />
-    </div>
-    {entry.highlights.length > 0 && (
-      <ul>
-        {entry.highlights.map((highlight) => (
-          <li key={highlight}>{highlight}</li>
-        ))}
-      </ul>
-    )}
+    <h3 className="text-[1.5em]">{heading}</h3>
+    {children}
   </section>
+);
+
+type ResumeProjectItemProps = { project: ResumeProject };
+
+const ResumeProjectItem: FC<ResumeProjectItemProps> = ({ project }) => (
+  <ResumeItem heading={project.name}>
+    <ResumeDetailRow
+      details={
+        <a href={project.url}>{formatUrlWithoutProtocol(project.url)}</a>
+      }
+      dates={
+        <span className="whitespace-nowrap tabular-nums">
+          {project.version} ·{" "}
+          <time dateTime={formatMachineYearMonth(project.releaseDate)}>
+            {formatYearMonth(project.releaseDate)}
+          </time>
+        </span>
+      }
+    />
+    <p className="my-0">{project.description}</p>
+    <ResumeTechnologies technologies={project.technologies} />
+    <ResumeHighlights highlights={project.highlights} />
+  </ResumeItem>
+);
+
+type ResumeEntryItemProps = { entry: ResumeEntry };
+
+const ResumeEntryItem: FC<ResumeEntryItemProps> = ({ entry }) => (
+  <ResumeItem heading={entry.organization}>
+    <ResumeDetailRow
+      details={`${entry.role} · ${entry.location}`}
+      dates={
+        <ResumeDateRange startDate={entry.startDate} endDate={entry.endDate} />
+      }
+    />
+    <ResumeTechnologies technologies={entry.technologies} />
+    <ResumeHighlights highlights={entry.highlights} />
+  </ResumeItem>
+);
+
+type ResumeEducationItemProps = { education: ResumeEducation };
+
+const ResumeEducationItem: FC<ResumeEducationItemProps> = ({ education }) => (
+  <ResumeItem heading={education.school}>
+    <ResumeDetailRow
+      details={education.degree}
+      dates={
+        <time
+          className="tabular-nums"
+          dateTime={String(education.graduationYear)}
+        >
+          {education.graduationYear}
+        </time>
+      }
+    />
+  </ResumeItem>
 );
 
 type ResumeGroupProps = {
   heading: string;
-  entries: readonly ResumeEntry[];
+  children: ReactNode;
 };
 
-// 1.8em sits between the 2.4em page title and the 1.5em company names (hierarchy rule).
-const ResumeGroup: FC<ResumeGroupProps> = ({ heading, entries }) => (
+// 1.8em sits between the 2.4em page title and the 1.5em item names (hierarchy rule).
+const ResumeGroup: FC<ResumeGroupProps> = ({ heading, children }) => (
   <section>
     <h2 className="mb-[0.5em] text-[1.8em] uppercase">{heading}</h2>
-    {entries.map((entry) => (
-      <ResumeEntryItem key={entry.organization} entry={entry} />
-    ))}
+    {children}
   </section>
 );
 
@@ -90,8 +189,26 @@ const ResumePage: FC = () => (
         />
       </div>
       <ContentCard className="flex flex-col gap-(--section-gap)">
-        <ResumeGroup heading="Experience" entries={resume.experience} />
-        <ResumeGroup heading="Education" entries={resume.education} />
+        <ResumeGroup heading="Projects">
+          {resume.projects.map((project) => (
+            <ResumeProjectItem key={project.name} project={project} />
+          ))}
+        </ResumeGroup>
+        <ResumeGroup heading="Experience">
+          {resume.experience.map((entry) => (
+            <ResumeEntryItem key={entry.organization} entry={entry} />
+          ))}
+        </ResumeGroup>
+        <ResumeGroup heading="Other Experience">
+          {resume.otherExperience.map((entry) => (
+            <ResumeEntryItem key={entry.organization} entry={entry} />
+          ))}
+        </ResumeGroup>
+        <ResumeGroup heading="Education">
+          {resume.education.map((education) => (
+            <ResumeEducationItem key={education.school} education={education} />
+          ))}
+        </ResumeGroup>
         <ResumePdfLink
           label="View this resume as a PDF"
           className="self-end text-[1.2em] uppercase"
@@ -104,7 +221,7 @@ const ResumePage: FC = () => (
 export const metadata: Metadata = getPageMetadata({
   pageName: "Resume",
   description:
-    "Resume of Adam Deschamp: front end and software engineering roles at Kapwing, Total Brain, Barn & Willow, Elation Health and Mya Systems.",
+    "Resume of Adam Deschamp, frontend engineer: Remove Silence, plus React and TypeScript roles at Kapwing, Total Brain, Barn & Willow, Elation Health and Mya Systems.",
   path: "/resume",
 });
 

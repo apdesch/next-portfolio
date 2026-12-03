@@ -1,5 +1,6 @@
 import { date, integer, pgTable, text } from "drizzle-orm/pg-core";
 // Relative imports with extensions so the seed script can load these files in plain Node.
+import homepageSections from "./homepageSections.ts";
 import projectCategory from "./projectCategory.ts";
 import timestamps from "./timestamps.ts";
 
@@ -11,6 +12,10 @@ const projects = pgTable("projects", {
   // Optional: personal projects have no company (e.g. title "Facebook", company "Meta").
   company: text(),
   category: projectCategory().notNull(),
+  // A projects section on the home page; the server checks the kind when saving.
+  sectionId: integer()
+    .notNull()
+    .references(() => homepageSections.id),
   description: text().notNull(),
   skills: text().array().notNull(),
   // Markdown, so future case study pages can include headings, links and images.

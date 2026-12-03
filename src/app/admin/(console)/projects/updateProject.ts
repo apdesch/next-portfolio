@@ -4,6 +4,7 @@ import { eq } from "drizzle-orm";
 import { updateTag } from "next/cache";
 import { notFound } from "next/navigation";
 import getDb from "@/db/getDb";
+import isHomepageSectionOfKind from "@/db/isHomepageSectionOfKind";
 import projects from "@/db/tables/projects";
 import checkImageFile from "@/lib/checkImageFile";
 import deleteStoredFile from "@/lib/deleteStoredFile";
@@ -31,6 +32,9 @@ const updateProject = async (
   const imageError = checkImageFile(imageFile, false);
   if (!result.isValid || imageError) {
     return getFailedFormState(result, imageError);
+  }
+  if (!(await isHomepageSectionOfKind(result.values.sectionId, "projects"))) {
+    return { fieldErrors: { sectionId: "Choose a section." }, isSaved: false };
   }
 
   const [existingProject] = await getDb()

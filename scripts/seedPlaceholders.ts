@@ -1,10 +1,12 @@
 // One-off: fills empty tables with the placeholder content (and the two real videos).
-// Run with `pnpm db:seed`; any table that already has rows is left untouched.
+// Run with `pnpm db:seed`; any table that already has rows is left untouched. The videos
+// and projects sections come from the migrations; placeholder galleries get their own.
 import { neon } from "@neondatabase/serverless";
-import { count } from "drizzle-orm";
+import { count, eq, max } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-http";
 import type { PgTable } from "drizzle-orm/pg-core";
 import galleryPhotos from "../src/db/tables/galleryPhotos.ts";
+import homepageSections from "../src/db/tables/homepageSections.ts";
 import projects from "../src/db/tables/projects.ts";
 import videos from "../src/db/tables/videos.ts";
 
@@ -14,10 +16,12 @@ const getPlaceholderImageUrl = (width: number, height: number): string =>
 
 const createPlaceholderProject = (
   projectNumber: number,
+  sectionId: number,
 ): typeof projects.$inferInsert => ({
   title: `Placeholder Project ${projectNumber}`,
   company: null,
   category: "app",
+  sectionId,
   description: "One-line description of the project.",
   skills: ["React", "TypeScript"],
   body: "Placeholder text: what the project is, the problem it solved and my role in building it.",
@@ -73,16 +77,18 @@ const placeholderGallerySizes: readonly [
   ],
 ];
 
-// Positions run across all galleries, so gallery order follows each gallery's first photo.
-const placeholderGalleryPhotos: (typeof galleryPhotos.$inferInsert)[] =
+// Each gallery's photos, given the IDs of the sections created for the galleries in order.
+const createPlaceholderGalleryPhotos = (
+  sectionIds: readonly number[],
+): (typeof galleryPhotos.$inferInsert)[] =>
   placeholderGallerySizes
-    .flatMap(([category, sizes]) =>
+    .flatMap(([galleryTitle, sizes], galleryIndex) =>
       sizes.map(([width, height], index) => ({
         src: getPlaceholderImageUrl(width, height),
-        alt: `${category} photo ${index + 1}`,
+        alt: `${galleryTitle} photo ${index + 1}`,
         width,
         height,
-        category,
+        sectionId: sectionIds[galleryIndex],
       })),
     )
     .map((photo, index) => ({ ...photo, position: index + 1 }));
@@ -106,14 +112,61 @@ const seedTableIfEmpty = async (
   console.log(`${tableName}: seeded ${rows.length} rows.`);
 };
 
+const getProjectsSectionId = async (): Promise<number> => {
+  const [section] = await database
+    .select({ id: homepageSections.id })
+    .from(homepageSections)
+    .where(eq(homepageSections.kind, "projects"))
+    .limit(1);
+  if (!section) throw new Error("No projects section. Run `pnpm db:migrate`.");
+  return section.id;
+};
+
+// Adds the placeholder galleries after the existing sections and returns their IDs.
+const createPlaceholderGallerySections = async (): Promise<number[]> => {
+  const [last] = await database
+    .select({ position: max(homepageSections.position) })
+    .from(homepageSections);
+  const createdSections = await database
+    .insert(homepageSections)
+    .values(
+      placeholderGallerySizes.map(
+        (
+          [galleryTitle],
+          galleryIndex,
+        ): typeof homepageSections.$inferInsert => ({
+          kind: "gallery",
+          title: galleryTitle,
+          position: (last?.position ?? 0) + galleryIndex + 1,
+        }),
+      ),
+    )
+    .returning({ id: homepageSections.id });
+  return createdSections.map((section) => section.id);
+};
+
+const projectsSectionId = await getProjectsSectionId();
 await seedTableIfEmpty(
   "projects",
   projects,
-  [1, 2, 3].map(createPlaceholderProject),
+  [1, 2, 3].map((projectNumber) =>
+    createPlaceholderProject(projectNumber, projectsSectionId),
+  ),
 );
 await seedTableIfEmpty("videos", videos, placeholderVideos);
-await seedTableIfEmpty(
-  "gallery_photos",
-  galleryPhotos,
-  placeholderGalleryPhotos,
-);
+
+const [existingPhotos] = await database
+  .select({ rows: count() })
+  .from(galleryPhotos);
+if (existingPhotos.rows > 0) {
+  console.log(
+    `gallery_photos: already has ${existingPhotos.rows} rows, skipped.`,
+  );
+} else {
+  const gallerySectionIds = await createPlaceholderGallerySections();
+  await seedTableIfEmpty(
+    "gallery_photos",
+    galleryPhotos,
+    createPlaceholderGalleryPhotos(gallerySectionIds),
+  );
+}

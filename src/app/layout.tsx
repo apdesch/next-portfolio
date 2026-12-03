@@ -14,7 +14,7 @@ const poppins = Poppins({
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: { default: "Adam Deschamp", template: "%s | Adam Deschamp" },
-  description: "Portfolio of Adam Deschamp, software engineer.",
+  description: "Portfolio of Adam Deschamp, frontend engineer.",
 };
 
 const RootLayout: FC<LayoutProps<"/">> = ({ children }) => (

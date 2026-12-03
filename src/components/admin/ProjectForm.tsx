@@ -9,7 +9,9 @@ import {
 import ConfirmDeleteButton from "@/components/admin/ConfirmDeleteButton";
 import FormField from "@/components/admin/FormField";
 import FormFooter from "@/components/admin/FormFooter";
+import HomepageSectionField from "@/components/admin/HomepageSectionField";
 import ImagePickerField from "@/components/admin/ImagePickerField";
+import type { HomepageSection } from "@/db/tables/homepageSections";
 import type { Project } from "@/db/tables/projects";
 import adminCardClassName from "@/lib/adminCardClassName";
 import adminInputClassName from "@/lib/adminInputClassName";
@@ -23,6 +25,7 @@ import type {
 
 type ProjectFormProps = {
   project?: Project;
+  sections: Pick<HomepageSection, "id" | "title">[];
   saveProject: (
     previousState: ProjectFormState,
     formData: FormData,
@@ -32,7 +35,8 @@ type ProjectFormProps = {
 
 type ProjectFieldName = keyof ProjectFormErrors;
 
-type ProjectTextFieldName = Exclude<ProjectFieldName, "image">;
+// The section has its own field component, with its own wiring.
+type ProjectTextFieldName = Exclude<ProjectFieldName, "image" | "sectionId">;
 
 const dateFieldNames: ProjectFieldName[] = ["month", "year"];
 
@@ -70,6 +74,7 @@ const monthOptions = Array.from({ length: 12 }, (_value, monthIndex) => ({
 
 const ProjectForm: FC<ProjectFormProps> = ({
   project,
+  sections,
   saveProject,
   deleteProject,
 }) => {
@@ -140,6 +145,13 @@ const ProjectForm: FC<ProjectFormProps> = ({
             ))}
           </select>
         </FormField>
+        <HomepageSectionField
+          sections={sections}
+          label="Home page section"
+          placeholder="Choose a section"
+          defaultValue={project?.sectionId}
+          errorMessage={state.fieldErrors.sectionId}
+        />
         <fieldset className="m-0 min-w-0 border-0 p-0">
           <legend className="mb-1 p-0 text-sm font-medium">Date</legend>
           <div className="flex gap-2">

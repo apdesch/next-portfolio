@@ -4,11 +4,12 @@ import getDb from "@/db/getDb";
 import projects, { type Project } from "@/db/tables/projects";
 import requireAdminSession from "@/lib/requireAdminSession";
 
-type AdminProjectCard = Pick<
+export type AdminProjectCard = Pick<
   Project,
   | "id"
   | "title"
   | "category"
+  | "sectionId"
   | "date"
   | "imageSrc"
   | "imageWidth"
@@ -25,6 +26,7 @@ const getAdminProjects = async (): Promise<AdminProjectCard[]> => {
       id: projects.id,
       title: projects.title,
       category: projects.category,
+      sectionId: projects.sectionId,
       date: projects.date,
       imageSrc: projects.imageSrc,
       imageWidth: projects.imageWidth,

@@ -6,11 +6,11 @@ const galleryPhotoFormSchema = z.object({
     .string({ error: "Describe the photo for screen readers." })
     .trim()
     .min(1, "Describe the photo for screen readers."),
-  // Each category is one gallery on the home page.
-  category: z
-    .string({ error: "Choose a gallery or name a new one." })
-    .trim()
-    .min(1, "Choose a gallery or name a new one."),
+  // A gallery section's ID; the server checks it's a gallery before saving.
+  sectionId: z.coerce
+    .number({ error: "Choose a gallery." })
+    .int("Choose a gallery.")
+    .positive("Choose a gallery."),
 });
 
 type GalleryPhotoFormValues = z.output<typeof galleryPhotoFormSchema>;
@@ -32,7 +32,7 @@ type GalleryPhotoFormResult =
 const parseGalleryPhotoForm = (formData: FormData): GalleryPhotoFormResult => {
   const result = galleryPhotoFormSchema.safeParse({
     alt: formData.get("alt"),
-    category: formData.get("category"),
+    sectionId: formData.get("sectionId"),
   });
   if (result.success) return { isValid: true, values: result.data };
   return {

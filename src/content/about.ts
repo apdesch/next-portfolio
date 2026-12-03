@@ -5,42 +5,54 @@ type SkillGroup = {
 
 type About = {
   bio: readonly string[];
-  highlights: readonly string[];
   skillGroups: readonly SkillGroup[];
 };
 
 const about: About = {
   bio: [
-    "I'm a software engineer from San Francisco with over a decade of experience building web applications across social media, photography, content creation, e-commerce, healthcare and gaming. I have a degree in Web Design and Interactive Media from The Art Institute of California – San Francisco.",
-    "I also work in video production: editing, cinematography, color grading and sound design.",
+    "Frontend engineer with over a decade of experience writing React and TypeScript for startups and enterprise clients. I build component-based applications with a focus on performance, reliability and accessibility, and I write the tests that keep them stable. At Kapwing I helped grow a browser-based video editor to 100,000 daily active users. I recently built Remove Silence, a local-first editor using Next.js, React, TypeScript, Web Audio, WebCodecs, Canvas and Web Workers.",
+    "I also work as a videographer and editor, so I build creative tools with a real understanding of the people who use them.",
     "I'm now looking for my next engineering role.",
-  ],
-  highlights: [
-    "Built the foundation of a video editor with 100,000 daily active users.",
-    "Helped grow two companies to acquisition.",
   ],
   skillGroups: [
     {
-      heading: "Engineering Skills",
+      heading: "Languages",
+      skills: ["TypeScript", "JavaScript", "Python"],
+    },
+    {
+      heading: "Frontend",
       skills: [
-        "TypeScript",
-        "JavaScript",
         "React",
-        "Redux",
-        "Sass/Less",
-        "Webpack",
-        "Cypress",
-        "FFmpeg",
-        "Python",
         "Next.js",
         "Tailwind CSS",
-        "Playwright",
-        "AI-assisted development (Claude Code)",
+        "Radix UI",
+        "Component libraries",
       ],
     },
     {
-      heading: "Video Production",
-      skills: ["Editing", "Cinematography", "Color Grading", "Sound Design"],
+      heading: "Browser & Media",
+      skills: ["Canvas", "Web Audio", "WebCodecs", "Web Workers", "ffmpeg"],
+    },
+    {
+      heading: "Backend & Data",
+      skills: ["Node.js", "Django", "MongoDB", "AWS"],
+    },
+    {
+      heading: "Testing",
+      skills: ["Vitest", "Playwright", "Cypress"],
+    },
+    {
+      heading: "Tools",
+      skills: ["Git", "Figma", "Adobe Photoshop"],
+    },
+    {
+      heading: "Video",
+      skills: [
+        "DaVinci Resolve",
+        "Color grading",
+        "Cinematography",
+        "Video editing",
+      ],
     },
   ],
 };

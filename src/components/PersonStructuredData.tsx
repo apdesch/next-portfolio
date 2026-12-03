@@ -6,7 +6,7 @@ const personSchema = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Adam Deschamp",
-  jobTitle: "Software Engineer",
+  jobTitle: "Frontend Engineer",
   url: siteUrl,
   address: {
     "@type": "PostalAddress",

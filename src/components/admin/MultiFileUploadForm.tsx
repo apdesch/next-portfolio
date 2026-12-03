@@ -29,7 +29,7 @@ type MultiFileUploadFormProps = {
   hint: string;
   // A Server Action that stores one file, sent as "file" with any extra fields.
   uploadOne: (formData: FormData) => Promise<UploadOneResult>;
-  // Extra fields sent with every file, such as the gallery's category.
+  // Extra fields sent with every file, such as the photos' gallery.
   children?: ReactNode;
 };
 
