@@ -47,7 +47,7 @@ const Home: FC = async () => {
 export const metadata: Metadata = getPageMetadata({
   pageName: null,
   description:
-    "Portfolio of Adam Deschamp, software engineer in San Francisco: engineering work, videos and photography.",
+    "Portfolio of Adam Deschamp, frontend engineer in San Francisco: engineering work, videos and photography.",
   path: "/",
 });
 

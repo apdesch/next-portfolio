@@ -46,7 +46,7 @@ const OpenGraphImage = (): ImageResponse =>
         apdesch
       </div>
       <div style={{ fontSize: 44, marginTop: 24 }}>
-        Adam Deschamp · Software Engineer
+        Adam Deschamp · Frontend Engineer
       </div>
     </div>,
     {
@@ -55,7 +55,7 @@ const OpenGraphImage = (): ImageResponse =>
     },
   );
 
-export const alt = "apdesch: Adam Deschamp, Software Engineer";
+export const alt = "apdesch: Adam Deschamp, Frontend Engineer";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 

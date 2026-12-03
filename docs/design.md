@@ -50,8 +50,8 @@ All colors come from one hue (20) and a single amber accent.
 | Page `h1`             | `2.4em` | 400    | Uppercase, `0.5em` bottom margin                                                             |
 | Global nav links      | `1.8em` | 400    | Uppercase                                                                                    |
 | Project title `h2`    | `2em`   | 400    | Below the `2.4em` section title (the original `3em` broke the hierarchy)                     |
-| Resume group `h2`     | `1.8em` | 400    | Uppercase ("Experience", "Education"), between the page title and company names              |
-| Company / skill group | `1.5em` | 400    | Resume company `h3`, About skill-group `h2`                                                  |
+| Resume group `h2`     | `1.8em` | 400    | Uppercase ("Projects", "Experience"), between the page title and item names                  |
+| Company / skill group | `1.5em` | 400    | Resume item `h3`, About skill-group `h2`                                                     |
 | Project subtitle `h4` | `1.1em` | 400    |                                                                                              |
 | Paragraphs            |         |        | Line height `calc(1ex / 0.32)`, max width `24em` in the header, justified in blurb and About |
 | List items            |         |        | Line height 1.6                                                                              |
@@ -74,12 +74,12 @@ All colors come from one hue (20) and a single amber accent.
 - **About** (redesigned November 2026):
   - Large screens: the portrait in a left column about a third wide, with the bio and highlights beside it.
   - Phones: stacked, with the photo capped at `20em`.
-  - Skills: two columns (engineering, video production) of chips in the same style as the project skill chips.
+  - Skills: the resume's skill groups (languages, frontend, browser & media, backend & data, testing, tools, video), two columns of chips in the same style as the project skill chips.
   - Skill chips (here and on projects) don't animate. A scroll-triggered pop-in was tried and removed, because it looked bad when chips loaded just past the fold.
   - The original layout was a full-width portrait, then a bio aligned right, then plain skill lists.
-- **Resume:** a section per company with an `h2` and a bullet list. An "Acquired" badge sits next to some company names:
-  - `11px`, uppercase, `0.4em` radius, `0 10px` padding
-  - light background with dark text
+- **Resume:** groups in the PDF's order (Projects, Experience, Other Experience, Education). Each item has an `h3` name, a row with details on the left (role and location, or a project's link) and dates on the right, a plain dot-separated technology line, and a bullet list.
+  - Acquisitions are written into the company name, as on the PDF ("Mya Systems (acquired by StepStone)"). The original site's "Acquired" badge was dropped in December 2026.
+  - A range within one year names the year once ("Apr – Oct 2017"); education shows only the graduation year.
 
 ## Motion
 
@@ -112,26 +112,13 @@ There are also `wipeRight` and `slightZoomOut` keyframes, but nothing uses them.
 5. **Page transitions:** deferred to the final polish stage, after the design is complete and all features work.
 6. **Project and gallery images:** placeholder images (not AI-generated) until the Droplet export.
 7. **Home blurb:**
-   > Software engineer in San Francisco. A decade-plus of building React apps for startups, from video editing to healthcare.
+   > Frontend engineer in San Francisco. A decade-plus of building React and TypeScript apps for startups, from video editing to healthcare.
    >
    > Open to new engineering roles. Get in touch.
-8. **About bio:** video production and engineering are kept separate, so the bio doesn't link them.
-   > I'm a software engineer from San Francisco with over a decade of experience building web applications across social media, photography, content creation, e-commerce, healthcare and gaming. I have a degree in Web Design and Interactive Media from The Art Institute of California – San Francisco.
-   >
-   > I also work in video production: editing, cinematography, color grading and sound design.
-   >
-   > I'm now looking for my next engineering role.
-9. **Resume:** take the work history from the November 2026 resumes, newest first:
-   - **Portfolio rebuild:** this project (Next.js 16, TypeScript, Postgres/Drizzle, auth, CI/CD on Vercel).
-   - **Video Production, Freelance:** January 2021 – present. Editing, cinematography, color grading, sound design.
-   - **RIMOWA, Client Care Specialist:** December 2023 – November 2026, with all three bullets from the resume.
-   - **Engineering roles:** as on the resume, keeping the "Acquired" badge on Total Brain (SonderMind) and Mya Systems (StepStone). Use these details:
-     - Barn & Willow: "10x increase in monthly revenue"
-     - Hot Shot Media: "Front End UI Engineer"
-   - **Education:** The Art Institute of California – San Francisco, AS, Web Design and Interactive Media (2006–2009).
-   - **Highlights** from the LinkedIn summary, for the About or Resume page: built the foundation of a video editor with 100,000 daily active users, and helped grow two companies to acquisition.
+8. **About bio:** the summary from the December 2026 resume PDF, split into a paragraph on engineering and one on video, then "I'm now looking for my next engineering role." The earlier highlights list (100,000 daily active users, two acquisitions) was dropped because the summary covers it.
+9. **Resume:** the December 2026 PDF (`apdesch.com/resume.pdf`) is the source; `src/content/resume.ts` matches it word for word. Job title across the site: "Frontend Engineer".
 10. **Placeholder images:** placehold.co, requested as PNG (not its default SVG). `next.config.ts` allows only `https://placehold.co`. Removed when real images arrive.
-11. **Engineering skills:** the existing list, then Next.js, Tailwind CSS, Playwright and "AI-assisted development (Claude Code)" added at the end.
+11. **Skills:** the skill groups from the December 2026 resume PDF.
 
 12. **Gallery and lightbox:** custom, with no dependencies. Justified rows in CSS (`--gallery-row-height`), and a lightbox built on the native `<dialog>` element (previous/next, arrow keys, Esc, fullscreen; no zoom or slideshow).
 
@@ -141,7 +128,7 @@ There are also `wipeRight` and `slightZoomOut` keyframes, but nothing uses them.
 - **Old `noai` / `noimageai` meta tags:** dropped. They're non-standard, and robots.txt replaces them.
 - **Sitemap (`src/app/sitemap.ts`):** `/`, `/resume`, `/about`.
 - **Page metadata:** every page builds its title, description, canonical URL and Open Graph tags with `getPageMetadata` (`src/lib/getPageMetadata.ts`). Next merges metadata shallowly, so pages can't inherit Open Graph fields.
-- **Share image (`src/app/opengraph-image.tsx`):** 1200×630. It shows the dark mode photo under the overlay, with "apdesch" in Poppins (tilted, chromatic shadow) and "Adam Deschamp · Software Engineer".
+- **Share image (`src/app/opengraph-image.tsx`):** 1200×630. It shows the dark mode photo under the overlay, with "apdesch" in Poppins (tilted, chromatic shadow) and "Adam Deschamp · Frontend Engineer".
   - It uses a 1200×675 copy of the photo (`src/assets/share-background.jpg`) to stay under `ImageResponse`'s 500KB limit.
   - The image renderer (Satori) can't use Tailwind classes or CSS variables, so its colors are inline copies of the `globals.css` tokens.
 - **Structured data:** a JSON-LD `Person` (name, job title, San Francisco, social profiles) on the home page.

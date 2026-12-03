@@ -35,11 +35,6 @@ const AboutPage: FC = () => (
           {about.bio.map((paragraph) => (
             <p key={paragraph}>{paragraph}</p>
           ))}
-          <ul>
-            {about.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
-            ))}
-          </ul>
         </section>
         <SkillGroups />
       </ContentCard>
@@ -50,7 +45,7 @@ const AboutPage: FC = () => (
 export const metadata: Metadata = getPageMetadata({
   pageName: "About",
   description:
-    "Adam Deschamp is a software engineer in San Francisco with over a decade of experience building web applications.",
+    "Adam Deschamp is a frontend engineer in San Francisco with over a decade of experience writing React and TypeScript.",
   path: "/about",
 });
 
