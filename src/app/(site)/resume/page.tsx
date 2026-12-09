@@ -115,7 +115,6 @@ const ResumeProjectItem: FC<ResumeProjectItemProps> = ({ project }) => (
       }
       dates={
         <span className="whitespace-nowrap tabular-nums">
-          {project.version} ·{" "}
           <time dateTime={formatMachineYearMonth(project.releaseDate)}>
             {formatYearMonth(project.releaseDate)}
           </time>
