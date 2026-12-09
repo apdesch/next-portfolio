@@ -5,7 +5,6 @@ export type YearMonth = {
 
 export type ResumeProject = {
   name: string;
-  version: string;
   releaseDate: YearMonth;
   url: string;
   description: string;
@@ -39,7 +38,6 @@ type Resume = {
 const projects: readonly ResumeProject[] = [
   {
     name: "Remove Silence",
-    version: "v1.0.0",
     releaseDate: { year: 2026, month: 12 },
     url: "https://github.com/apdesch/remove-silence",
     description:
