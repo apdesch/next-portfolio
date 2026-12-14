@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import type { FC } from "react";
 import AdminWordmark from "@/components/admin/AdminWordmark";
 import SignInForm from "@/components/admin/SignInForm";
+import twoFactorIssuer from "@/lib/twoFactorIssuer";
 
 const SignInPage: FC = () => (
   <div className="grid min-h-dvh grid-rows-[auto_1fr]">
@@ -10,7 +11,7 @@ const SignInPage: FC = () => (
     </header>
     {/* Extra bottom padding lifts the form above the true middle, where it looks centered. */}
     <main className="grid place-items-center p-6 pb-32">
-      <SignInForm />
+      <SignInForm twoFactorIssuer={twoFactorIssuer} />
     </main>
   </div>
 );

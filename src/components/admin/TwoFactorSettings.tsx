@@ -109,6 +109,8 @@ const InlineFieldForm: FC<InlineFieldFormProps> = ({
 
 type TwoFactorSetup = {
   totpUri: string;
+  // The entry's name in the app, from the link itself, so it matches what the scan shows.
+  issuer: string;
   setupKey: string;
   backupCodes: string[];
 };
@@ -130,13 +132,15 @@ const SetupSteps: FC<SetupStepsProps> = ({
 }) => (
   <ol className="m-0 mt-4 flex list-none flex-col gap-6 p-0">
     <li>
-      <h3 className={stepHeadingClassName}>1. Add apdesch.com to your app</h3>
+      <h3 className={stepHeadingClassName}>
+        1. Add {setup.issuer} to your app
+      </h3>
       <p className="mt-1 mb-2 text-sm opacity-70">
         Scan this with your authenticator app.
       </p>
       <TotpQrCode totpUri={setup.totpUri} />
       <p className="mt-3 mb-2 text-sm opacity-70">
-        Can&rsquo;t scan? Enter this key instead and name it apdesch.com.
+        Can&rsquo;t scan? Enter this key instead and name it {setup.issuer}.
       </p>
       <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
         <code className="rounded-md bg-admin-dark/5 px-3 py-2 font-mono text-sm break-all dark:bg-admin-light/10">
@@ -197,9 +201,11 @@ const TwoFactorSettings: FC<TwoFactorSettingsProps> = ({ isEnabled }) => {
     const { data, error } = await authClient.twoFactor.enable({ password });
     if (error) return getErrorMessage(error);
     if (!("totpURI" in data)) return getErrorMessage({ status: 500 });
+    const setupParameters = new URL(data.totpURI).searchParams;
     setSetup({
       totpUri: data.totpURI,
-      setupKey: new URL(data.totpURI).searchParams.get("secret") ?? "",
+      issuer: setupParameters.get("issuer") ?? "",
+      setupKey: setupParameters.get("secret") ?? "",
       backupCodes: data.backupCodes,
     });
     return null;

@@ -9,6 +9,8 @@ import adminInputClassName from "@/lib/adminInputClassName";
 import authClient from "@/lib/authClient";
 
 type TwoFactorCodeFormProps = {
+  // The entry's name in the authenticator app.
+  issuer: string;
   // Back to the password step, with the reason shown there.
   restartSignIn: (errorMessage: string) => void;
 };
@@ -45,7 +47,10 @@ const getCodeErrorMessage = (
 };
 
 // The second sign-in step, shown once the password is right.
-const TwoFactorCodeForm: FC<TwoFactorCodeFormProps> = ({ restartSignIn }) => {
+const TwoFactorCodeForm: FC<TwoFactorCodeFormProps> = ({
+  issuer,
+  restartSignIn,
+}) => {
   const router = useRouter();
   const [isBackupCode, setIsBackupCode] = useState(false);
   // The app code is controlled so the boxes can show it; a wrong one is cleared for a retry.
@@ -89,7 +94,7 @@ const TwoFactorCodeForm: FC<TwoFactorCodeFormProps> = ({ restartSignIn }) => {
         <p className="mt-1 mb-0 text-sm opacity-70">
           {isBackupCode
             ? "Use one of the backup codes you saved. Each works once."
-            : "Open your authenticator app and enter the 6‑digit code for apdesch.com."}
+            : `Open your authenticator app and enter the 6‑digit code for ${issuer}.`}
         </p>
       </div>
       {isBackupCode ? (

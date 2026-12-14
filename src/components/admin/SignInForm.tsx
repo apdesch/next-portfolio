@@ -115,7 +115,12 @@ const initialStep: SignInStep = {
 };
 
 // Email and password first; then, once two-step sign-in is on, a code from the app.
-const SignInForm: FC = () => {
+type SignInFormProps = {
+  // The name the authenticator app shows, so the code step can say which entry to use.
+  twoFactorIssuer: string;
+};
+
+const SignInForm: FC<SignInFormProps> = ({ twoFactorIssuer }) => {
   const [step, setStep] = useState<SignInStep>(initialStep);
 
   // With Cache Components, Next.js hides this page after signing in instead of removing it,
@@ -125,6 +130,7 @@ const SignInForm: FC = () => {
   if (step.name === "code") {
     return (
       <TwoFactorCodeForm
+        issuer={twoFactorIssuer}
         restartSignIn={(errorMessage) =>
           setStep({ name: "password", email: step.email, errorMessage })
         }
