@@ -6,7 +6,7 @@ import deleteFile from "@/app/admin/(console)/files/deleteFile";
 import setResumeFile from "@/app/admin/(console)/files/setResumeFile";
 import uploadFile from "@/app/admin/(console)/files/uploadFile";
 import ConfirmDeleteButton from "@/components/admin/ConfirmDeleteButton";
-import CopyLinkButton from "@/components/admin/CopyLinkButton";
+import CopyButton from "@/components/admin/CopyButton";
 import MultiFileUploadForm from "@/components/admin/MultiFileUploadForm";
 import ResumeToggleButton from "@/components/admin/ResumeToggleButton";
 import getAdminFiles from "@/db/admin/getAdminFiles";
@@ -109,7 +109,7 @@ const AdminFilesContent: FC = async () => {
                   {formatUploadDate(file.createdAt)}
                 </p>
                 <div className="mt-3 flex items-center gap-4">
-                  <CopyLinkButton url={file.url} />
+                  <CopyButton text={file.url} label="Copy link" />
                   <ConfirmDeleteButton
                     popoverId={`delete-file-${file.id}`}
                     title={`Delete ${file.name}?`}

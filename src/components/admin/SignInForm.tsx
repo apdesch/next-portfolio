@@ -1,15 +1,23 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { type FC, useActionState } from "react";
+import { type FC, useActionState, useLayoutEffect, useState } from "react";
 import ButtonLabel from "@/components/admin/ButtonLabel";
+import TwoFactorCodeForm from "@/components/admin/TwoFactorCodeForm";
 import adminButtonClassName from "@/lib/adminButtonClassName";
 import adminInputClassName from "@/lib/adminInputClassName";
 import authClient from "@/lib/authClient";
 
 type SignInState = { email: string; errorMessage: string | null };
 
-const initialSignInState: SignInState = { email: "", errorMessage: null };
+type SignInStep =
+  | { name: "password"; email: string; errorMessage: string | null }
+  | { name: "code"; email: string };
+
+type PasswordFormProps = {
+  initialState: SignInState;
+  showCodeStep: (email: string) => void;
+};
 
 const tooManyRequestsStatus = 429;
 
@@ -18,7 +26,10 @@ const getSignInErrorMessage = (status: number): string =>
     ? "Too many attempts. Wait a few minutes and try again."
     : "Wrong email or password.";
 
-const SignInForm: FC = () => {
+const PasswordForm: FC<PasswordFormProps> = ({
+  initialState,
+  showCodeStep,
+}) => {
   const router = useRouter();
 
   // React resets the form after each submission, so the state carries the email back
@@ -26,17 +37,22 @@ const SignInForm: FC = () => {
   const [state, submitSignIn, isPending] = useActionState(
     async (_previousState: SignInState, formData: FormData) => {
       const email = String(formData.get("email"));
-      const { error } = await authClient.signIn.email({
+      const { data, error } = await authClient.signIn.email({
         email,
         password: String(formData.get("password")),
       });
       if (error) {
         return { email, errorMessage: getSignInErrorMessage(error.status) };
       }
+      // The password was right, but an authenticator code is still needed.
+      if ("twoFactorRedirect" in data && data.twoFactorRedirect) {
+        showCodeStep(email);
+        return { email, errorMessage: null };
+      }
       router.replace("/admin/projects");
-      return initialSignInState;
+      return { email: "", errorMessage: null };
     },
-    initialSignInState,
+    initialState,
   );
 
   return (
@@ -89,6 +105,37 @@ const SignInForm: FC = () => {
         />
       </button>
     </form>
+  );
+};
+
+const initialStep: SignInStep = {
+  name: "password",
+  email: "",
+  errorMessage: null,
+};
+
+// Email and password first; then, once two-step sign-in is on, a code from the app.
+const SignInForm: FC = () => {
+  const [step, setStep] = useState<SignInStep>(initialStep);
+
+  // With Cache Components, Next.js hides this page after signing in instead of removing it,
+  // so signing out would bring back the code step with its digits. Start over when hidden.
+  useLayoutEffect(() => () => setStep(initialStep), []);
+
+  if (step.name === "code") {
+    return (
+      <TwoFactorCodeForm
+        restartSignIn={(errorMessage) =>
+          setStep({ name: "password", email: step.email, errorMessage })
+        }
+      />
+    );
+  }
+  return (
+    <PasswordForm
+      initialState={{ email: step.email, errorMessage: step.errorMessage }}
+      showCodeStep={(email) => setStep({ name: "code", email })}
+    />
   );
 };
 

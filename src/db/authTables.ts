@@ -3,9 +3,17 @@
 import accounts from "./tables/accounts.ts";
 import rateLimits from "./tables/rateLimits.ts";
 import sessions from "./tables/sessions.ts";
+import twoFactors from "./tables/twoFactors.ts";
 import users from "./tables/users.ts";
 import verifications from "./tables/verifications.ts";
 
-const authTables = { users, sessions, accounts, verifications, rateLimits };
+const authTables = {
+  users,
+  sessions,
+  accounts,
+  verifications,
+  rateLimits,
+  twoFactors,
+};
 
 export default authTables;

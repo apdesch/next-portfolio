@@ -16,4 +16,8 @@ Vercel Hobby, project `next-portfolio`, connected to GitHub; apdesch.com (DNS on
 - **Sign-in (Better Auth):** each environment has its own `BETTER_AUTH_SECRET`. Only development
   sets `BETTER_AUTH_URL`; production uses `VERCEL_PROJECT_PRODUCTION_URL`, which is fixed at build
   time, so redeploy after changing the production domain.
+- **Two-step sign-in:** the authenticator secret and backup codes are encrypted with that
+  environment's `BETTER_AUTH_SECRET`. Turn it off before changing the production secret, then
+  set it up again. Previews copy production's rows but can't read them, so they skip the code
+  step (`isTwoFactorAvailable`). A development branch reset from production needs the same.
 - Secrets live in Vercel project settings, never in the repo.
