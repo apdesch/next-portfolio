@@ -7,6 +7,7 @@ import authTables from "@/db/authTables";
 import getDb from "@/db/getDb";
 import getAuthOrigins from "@/lib/getAuthOrigins";
 import isTwoFactorAvailable from "@/lib/isTwoFactorAvailable";
+import twoFactorIssuer from "@/lib/twoFactorIssuer";
 
 const oneHourInSeconds = 60 * 60;
 
@@ -35,7 +36,7 @@ const auth = betterAuth({
   // in the admin's Account page. Its own rate limits and lockout cover the code step.
   // nextCookies must stay last: it lets Server Actions set the session cookie.
   plugins: isTwoFactorAvailable
-    ? [twoFactor(), nextCookies()]
+    ? [twoFactor({ issuer: twoFactorIssuer }), nextCookies()]
     : [nextCookies()],
 });
 
