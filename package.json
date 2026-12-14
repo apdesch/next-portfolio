@@ -19,7 +19,8 @@
     "db:seed": "node --env-file=.env.local scripts/seedPlaceholders.ts",
     "admin:create": "node --env-file=.env.local scripts/createAdminUser.ts",
     "test": "vitest run",
-    "admin:reset-password": "node --env-file=.env.local scripts/resetAdminPassword.ts"
+    "admin:reset-password": "node --env-file=.env.local scripts/resetAdminPassword.ts",
+    "admin:disable-2fa": "node --env-file=.env.local scripts/disableAdminTwoFactor.ts"
   },
   "engines": {
     "node": "24.x"
