@@ -9,6 +9,8 @@ const users = pgTable("users", {
   email: text().notNull().unique(),
   emailVerified: boolean().notNull().default(false),
   image: text(),
+  // Set by Better Auth's two-factor plugin once an authenticator app is confirmed.
+  twoFactorEnabled: boolean().notNull().default(false),
   ...timestamps,
 });
 

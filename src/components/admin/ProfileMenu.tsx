@@ -1,5 +1,6 @@
 import type { FC } from "react";
 import signOut from "@/app/admin/signOut";
+import AccountMenuLink from "@/components/admin/AccountMenuLink";
 
 type ProfileMenuProps = { name: string };
 
@@ -25,6 +26,7 @@ const ProfileMenu: FC<ProfileMenuProps> = ({ name }) => (
       <p className="m-0 border-b border-admin-dark/10 px-3 py-2 font-medium dark:border-admin-light/10">
         {name}
       </p>
+      <AccountMenuLink />
       <form action={signOut}>
         <button
           type="submit"
