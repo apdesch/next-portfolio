@@ -7,6 +7,7 @@ import { and, eq } from "drizzle-orm";
 import { drizzle } from "drizzle-orm/neon-http";
 import authTables from "../src/db/authTables.ts";
 import createTerminalPrompt from "./createTerminalPrompt.ts";
+import findAdminUser from "./findAdminUser.ts";
 
 // Better Auth's limits for email and password accounts (src/lib/auth.ts keeps the defaults).
 const minimumPasswordLength = 8;
@@ -16,25 +17,14 @@ const databaseUrl = process.env.DATABASE_URL;
 if (!databaseUrl) throw new Error("DATABASE_URL is missing.");
 
 const database = drizzle({ client: neon(databaseUrl), casing: "snake_case" });
-const { users, accounts, sessions } = authTables;
+const { accounts, sessions } = authTables;
 
 const prompt = createTerminalPrompt();
 // Better Auth stores emails in lowercase.
 const email = (await prompt.ask("Admin email: ")).trim().toLowerCase();
-const [user] = await database
-  .select({ id: users.id })
-  .from(users)
-  .where(eq(users.email, email));
-
+const user = await findAdminUser(database, email);
 if (!user) {
   prompt.close();
-  // Only someone with the database credentials can run this, so naming the account is safe.
-  const [adminUser] = await database.select({ email: users.email }).from(users);
-  console.error(
-    adminUser
-      ? `No account uses that email. The admin account is ${adminUser.email}.`
-      : "There's no admin account yet. Create one with `pnpm admin:create`.",
-  );
   process.exit(1);
 }
 

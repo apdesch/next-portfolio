@@ -20,4 +20,7 @@ Vercel Hobby, project `next-portfolio`, connected to GitHub; apdesch.com (DNS on
   environment's `BETTER_AUTH_SECRET`. Turn it off before changing the production secret, then
   set it up again. Previews copy production's rows but can't read them, so they skip the code
   step (`isTwoFactorAvailable`). A development branch reset from production needs the same.
+  Locked out (app and backup codes lost, or the secret changed)? `pnpm admin:disable-2fa` turns
+  it off with only database access. It uses `.env.local`; for production, prefix it with
+  `DATABASE_URL='<production URL>'`, which wins over the file.
 - Secrets live in Vercel project settings, never in the repo.
