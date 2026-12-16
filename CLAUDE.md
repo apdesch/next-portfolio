@@ -38,5 +38,5 @@ ESLint and Knip enforce most style rules. Beyond those:
 - `pnpm dev`, `pnpm build`, `pnpm check` (lint, typecheck, test, knip, format:check), `pnpm format`
 - `pnpm db:generate --name <change>`, `pnpm db:migrate` (development database; see the
   `migration` skill)
-- `pnpm admin:create`, `pnpm admin:reset-password`, `pnpm admin:disable-2fa`: interactive, so I run
-  them in my own terminal
+- `pnpm db:backup`, `pnpm admin:create`, `pnpm admin:reset-password`, `pnpm admin:disable-2fa`:
+  interactive, so I run them in my own terminal
