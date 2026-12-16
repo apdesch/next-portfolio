@@ -17,6 +17,7 @@
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
     "db:seed": "node --env-file=.env.local scripts/seedPlaceholders.ts",
+    "db:backup": "node --env-file-if-exists=.env.local scripts/backupDatabase.ts",
     "admin:create": "node --env-file=.env.local scripts/createAdminUser.ts",
     "test": "vitest run",
     "admin:reset-password": "node --env-file=.env.local scripts/resetAdminPassword.ts",
