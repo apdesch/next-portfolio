@@ -94,7 +94,7 @@ const ResumeHighlights: FC<ResumeHighlightsProps> = ({ highlights }) => (
 );
 
 type ResumeItemProps = {
-  heading: string;
+  heading: ReactNode;
   children: ReactNode;
 };
 
@@ -127,10 +127,21 @@ const ResumeProjectItem: FC<ResumeProjectItemProps> = ({ project }) => (
   </ResumeItem>
 );
 
+type ResumeOrganizationProps = Pick<ResumeEntry, "organization" | "url">;
+
+const ResumeOrganization: FC<ResumeOrganizationProps> = ({
+  organization,
+  url,
+}) => (url === null ? organization : <a href={url}>{organization}</a>);
+
 type ResumeEntryItemProps = { entry: ResumeEntry };
 
 const ResumeEntryItem: FC<ResumeEntryItemProps> = ({ entry }) => (
-  <ResumeItem heading={entry.organization}>
+  <ResumeItem
+    heading={
+      <ResumeOrganization organization={entry.organization} url={entry.url} />
+    }
+  >
     <ResumeDetailRow
       details={`${entry.role} · ${entry.location}`}
       dates={
@@ -193,12 +204,12 @@ const ResumePage: FC = () => (
             <ResumeProjectItem key={project.name} project={project} />
           ))}
         </ResumeGroup>
-        <ResumeGroup heading="Experience">
+        <ResumeGroup heading="Engineering Experience">
           {resume.experience.map((entry) => (
             <ResumeEntryItem key={entry.organization} entry={entry} />
           ))}
         </ResumeGroup>
-        <ResumeGroup heading="Other Experience">
+        <ResumeGroup heading="Video and Other Experience">
           {resume.otherExperience.map((entry) => (
             <ResumeEntryItem key={entry.organization} entry={entry} />
           ))}
@@ -220,7 +231,7 @@ const ResumePage: FC = () => (
 export const metadata: Metadata = getPageMetadata({
   pageName: "Resume",
   description:
-    "Resume of Adam Deschamp, frontend engineer: Remove Silence, plus React and TypeScript roles at Kapwing, Total Brain, Barn & Willow, Elation Health and Mya Systems.",
+    "Resume of Adam Deschamp, frontend engineer: Remove Silence, plus frontend roles at Kapwing, Total Brain, Barn & Willow, Elation Health, Mya Systems and Hot Shot Media.",
   path: "/resume",
 });
 

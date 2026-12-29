@@ -5,12 +5,12 @@ in `src/app/globals.css`.
 
 ## Routes
 
-| Path      | Page                                                      |
-| --------- | --------------------------------------------------------- |
-| `/`       | Intro blurb, then sections set on the admin Homepage      |
-| `/resume` | Resume, matching `apdesch.com/resume.pdf` word for word   |
-| `/about`  | Portrait, bio, skills                                     |
-| `*`       | Title plus "The page you are looking for does not exist." |
+| Path      | Page                                                       |
+| --------- | ---------------------------------------------------------- |
+| `/`       | Intro blurb, then sections set on the admin Homepage       |
+| `/resume` | Resume: the PDF's wording, plus locations and technologies |
+| `/about`  | Portrait, bio, skills                                      |
+| `*`       | Title plus "The page you are looking for does not exist."  |
 
 Every page shares the header block: site title, nav, blurb (home only), social links.
 
