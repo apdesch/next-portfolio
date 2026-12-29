@@ -45,7 +45,7 @@ const AboutPage: FC = () => (
 export const metadata: Metadata = getPageMetadata({
   pageName: "About",
   description:
-    "Adam Deschamp is a frontend engineer in San Francisco with over a decade of experience writing React and TypeScript.",
+    "Adam Deschamp is a frontend engineer in San Francisco with more than nine years of experience building products at startups.",
   path: "/about",
 });
 

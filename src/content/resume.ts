@@ -14,6 +14,7 @@ export type ResumeProject = {
 
 export type ResumeEntry = {
   organization: string;
+  url: string | null;
   role: string;
   location: string;
   technologies: readonly string[];
@@ -41,7 +42,7 @@ const projects: readonly ResumeProject[] = [
     releaseDate: { year: 2026, month: 12 },
     url: "https://github.com/apdesch/remove-silence",
     description:
-      "Local-first editor that finds and removes silence in spoken audio and video.",
+      "Open-source editor that finds and cuts the silences in spoken audio and video.",
     technologies: [
       "Next.js 16 (App Router)",
       "React 19",
@@ -56,14 +57,11 @@ const projects: readonly ResumeProject[] = [
       "Playwright",
     ],
     highlights: [
-      "Built a frame-accurate timeline on Canvas with multi-level waveform rendering, zoom, snapping, trim handles, ripple delete, undo, and drop-frame timecode.",
-      "Built J/K/L shuttle and reversed audio playback with an AudioWorklet, plus WebCodecs frame decoding for reverse video.",
-      "Run silence detection in a Web Worker on audio streamed from a localhost-only Next.js server, which uses ffmpeg to probe media, stream byte ranges, and create frame-exact H.264 playback copies of formats browsers can't play, such as ProRes.",
-      "Built a keyboard shortcut system where every shortcut can be rebound, with conflict detection, and ten light and dark themes driven by CSS variables.",
-      "Built a responsive layout that runs on phones and tablets, tested on desktop Chromium and Pixel 7.",
-      "Export finished files cut to the exact frame, or timelines for DaVinci Resolve, Premiere Pro and Final Cut Pro; the XML exports for each were checked by import.",
-      "Wrote Vitest unit tests and Playwright end-to-end tests, including automated accessibility checks with axe. Git hooks and CI run typecheck, lint, Knip and tests on every change.",
-      "AI-assisted development, with every change reviewed before commit.",
+      "Directed the design and built it with Claude Code, setting the scope and coding rules and testing it in real use.",
+      "Built a frame-accurate timeline on Canvas with waveforms, zoom, snapping, trimming and undo.",
+      "Tuned audio scrubbing against DaVinci Resolve and Reaper until the sound matched the playhead.",
+      "Removed stalls at skipped silences by switching between two synchronized video players.",
+      "Exports finished files, or timelines for Premiere Pro, Final Cut Pro and DaVinci Resolve, each checked by import.",
     ],
   },
 ];
@@ -71,19 +69,21 @@ const projects: readonly ResumeProject[] = [
 const experience: readonly ResumeEntry[] = [
   {
     organization: "Kapwing",
+    url: "https://kapwing.com",
     role: "Software Engineer IV",
     location: "San Francisco, CA",
     technologies: ["React", "TypeScript", "Canvas", "FFmpeg", "Cypress"],
     startDate: { year: 2019, month: 10 },
     endDate: { year: 2021, month: 1 },
     highlights: [
-      "Built core features for a browser-based video editor, including the image editor, undo stack, and AI-translated subtitles.",
-      "Helped grow the editor to 100,000 daily active users.",
-      "Wrote Cypress end-to-end tests for common and complex user flows, improving stability and reliability.",
+      "Built the image editor in a week, with drawing, panning, zooming, saving and its own undo stack.",
+      "Built undo for the main video editor in React and TypeScript, and added AI translation to its subtitles.",
+      "Wrote Cypress end-to-end tests for common and complex user flows, improving stability.",
     ],
   },
   {
     organization: "Total Brain (a SonderMind company)",
+    url: "https://totalbrain.com",
     role: "Software Engineer, Front End Lead",
     location: "San Francisco, CA",
     technologies: [
@@ -96,70 +96,87 @@ const experience: readonly ResumeEntry[] = [
     startDate: { year: 2018, month: 3 },
     endDate: { year: 2019, month: 7 },
     highlights: [
-      "Led front-end development for a flagship SaaS application used by large companies; built component libraries, build systems, and unit tests.",
-      "Rebuilt a former Flash mental wellness app in React, adding a brain assessment, guided meditation, memory games, and a progress dashboard.",
+      "Led a team of four engineers, assigning weekly work and reviewing code, and never missed a deadline.",
+      "Rebuilt all 10 Flash brain assessments for the web in two months, matching their neuroscience papers.",
+      "Added brain games and guided meditation, and built a custom player for video streamed from AWS.",
+      "Replaced Flash so the product worked on phones, and kept web and mobile features in sync.",
     ],
   },
   {
     organization: "Barn & Willow",
+    url: "https://barnandwillow.com",
     role: "Front End Engineer & Designer",
     location: "Redwood City, CA",
     technologies: ["JavaScript", "Shopify", "Liquid", "UI design"],
     startDate: { year: 2017, month: 4 },
     endDate: { year: 2017, month: 10 },
     highlights: [
-      "Built the entire e-commerce site, including the blog, customization tool, and sizing calculator.",
-      "Optimized site-wide performance and drove a 10x increase in monthly revenue.",
+      "Redesigned the entire Shopify store, added a blog, and built a questionnaire that calculates measurements.",
+      "Cut checkout loading from five minutes to a few seconds; monthly revenue rose about 10x the next month.",
     ],
   },
   {
     organization: "Elation Health",
+    url: "https://elationhealth.com",
     role: "Software Engineer",
     location: "San Francisco, CA",
     technologies: ["React", "Component architecture"],
     startDate: { year: 2016, month: 3 },
     endDate: { year: 2016, month: 9 },
     highlights: [
-      "Rebuilt the front end in React, converting UI code to a component-based architecture, and shipped features for the flagship EHR application.",
+      "Rebuilt the front end of the flagship health records app as React components, and shipped new features.",
     ],
   },
   {
     organization: "Mya Systems (acquired by StepStone)",
+    url: null,
     role: "Front End Engineer",
     location: "San Francisco, CA",
     technologies: ["React", "Backbone", "Django"],
     startDate: { year: 2012, month: 8 },
     endDate: { year: 2015, month: 11 },
     highlights: [
-      "Built FirstJob, an entry-level job platform and applicant tracking system.",
+      "Built FirstJob, an entry-level job platform and applicant tracking system, with React, Backbone and Django.",
+    ],
+  },
+  {
+    organization: "Hot Shot Media",
+    url: null,
+    role: "UI Engineer",
+    location: "San Francisco, CA",
+    technologies: [],
+    startDate: { year: 2010, month: 2 },
+    endDate: { year: 2012, month: 5 },
+    highlights: [
+      "Designed and developed photography apps and games, and designed the flagship product’s logo.",
     ],
   },
 ];
 
 const otherExperience: readonly ResumeEntry[] = [
   {
-    organization: "Self-employed",
+    organization: "Freelance",
+    url: null,
     role: "Videographer and Editor",
     location: "San Francisco, CA",
     technologies: ["DaVinci Resolve", "Color grading", "Cinematography"],
     startDate: { year: 2021, month: 1 },
     endDate: null,
     highlights: [
-      "Shoot and edit video for early-stage startups, including ongoing work for a current client.",
-      "Handle the full pipeline: cinematography, editing, and color grading in DaVinci Resolve.",
-      "Wrote, produced, and edited a short film, working as boom operator, grip, editor, and colorist.",
+      "Shoot, edit and color grade video for startups and local businesses.",
+      "Edited and color graded a short film, and worked on set as boom operator and grip.",
     ],
   },
   {
     organization: "RIMOWA",
+    url: null,
     role: "Client Care Specialist",
     location: "Retail · San Francisco, CA",
     technologies: [],
     startDate: { year: 2023, month: 12 },
     endDate: { year: 2026, month: 11 },
     highlights: [
-      "Supported HQ's software team in updating their internal repair management app, bringing frontline retail knowledge to the work.",
-      "Shot and edited internal company videos.",
+      "Advised HQ’s software team on updating the internal repair app, and shot and edited internal company videos.",
     ],
   },
 ];

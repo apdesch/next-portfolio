@@ -10,8 +10,8 @@ type About = {
 
 const about: About = {
   bio: [
-    "Frontend engineer with over a decade of experience writing React and TypeScript for startups and enterprise clients. I build component-based applications with a focus on performance, reliability and accessibility, and I write the tests that keep them stable. At Kapwing I helped grow a browser-based video editor to 100,000 daily active users. I recently built Remove Silence, a local-first editor using Next.js, React, TypeScript, Web Audio, WebCodecs, Canvas and Web Workers.",
-    "I also work as a videographer and editor, so I build creative tools with a real understanding of the people who use them.",
+    "Frontend engineer and designer with more than nine years of experience at startups. I build component-based applications with a focus on performance, reliability and accessibility, and I write the tests that keep them stable. At Kapwing I built core features of a browser-based video editor that grew to 100,000 daily active users. I recently built Remove Silence with Claude Code: an open-source editor using Next.js, React, TypeScript, Web Audio, WebCodecs, Canvas and Web Workers.",
+    "I also work as a freelance videographer and editor, so I build creative tools with a real understanding of the people who use them.",
     "I'm now looking for my next engineering role.",
   ],
   skillGroups: [
